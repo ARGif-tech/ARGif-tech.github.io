@@ -28,7 +28,8 @@ def sitemap(data):
         if not path.startswith("/") or ".." in path.split("/") or path.startswith("//"):
             raise ValueError(f"Unexpected canonical path: {path}")
         result[url] = (path[1:] + "index.html" if path.endswith("/") else path[1:],
-                       ET.tostring(item))
+                       tuple((child.tag, (child.text or '').strip(),
+                              tuple(sorted(child.attrib.items()))) for child in item))
     return result
 
 
